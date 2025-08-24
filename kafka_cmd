@@ -1,0 +1,27 @@
+kafka-metadata-quorum --bootstrap-server localhost:9092 describe --status
+
+
+brew services start kafka
+
+//create new topic: creates topic with 1 partition
+kafka-topics --bootstrap-server localhost:9092 --create --topic firstTopic
+
+//create new topic: creates topic with 3 partition
+kafka-topics --bootstrap-server localhost:9092 --create --topic secondTopic --partitions 3
+
+//list of topics running
+kafka-topics --bootstrap-server localhost:9092 --list
+
+
+//create new topic: creates topic with 3 partition and replication factor 1
+kafka-topics --bootstrap-server localhost:9092 --create --topic thirdTopic --partitions 3 --replication-factor 1
+
+
+//describe topic
+kafka-topics --bootstrap-server localhost:9092  --describe --topic firstTopic
+
+//describe all-topics
+kafka-topics --bootstrap-server localhost:9092  --describe
+
+//delete topic
+kafka-topics --bootstrap-server localhost:9092 --delete --topic firstTopic
